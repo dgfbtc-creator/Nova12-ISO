@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+STAMP="$HOME/.config/.nova12-welcome-shown"
+
+if [ -f "$STAMP" ]; then
+  exit 0
+fi
+
+mkdir -p "$(dirname "$STAMP")"
+touch "$STAMP"
+
+cat <<'EOF' >"$HOME/Desktop/Nova12 Read Me.txt"
+Nova12 is a Windows-inspired Linux desktop prototype.
+
+What to customize next:
+- taskbar and panel layout
+- app launcher and start menu
+- installer integration
+- settings experience
+- theme, icons, cursors, sounds
+EOF
+
+if command -v xdg-open >/dev/null 2>&1; then
+  xdg-open /usr/local/share/nova12/welcome/index.html >/dev/null 2>&1 &
+fi
+
+if command -v zenity >/dev/null 2>&1; then
+  zenity --info \
+    --width=420 \
+    --title="Nova12" \
+    --text="Nova12 desktop is ready.\n\nUse the Start button on the bottom bar to open apps.\nThe welcome page has also been opened for you." >/dev/null 2>&1 || true
+fi

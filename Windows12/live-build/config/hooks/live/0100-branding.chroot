@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+mkdir -p /etc/lightdm/slick-greeter.conf.d
+
+cat >/etc/motd <<'EOF'
+Nova12 Live Session
+This project is a Windows-inspired Linux desktop ISO.
+EOF
+
+cat >/etc/lightdm/lightdm.conf.d/99-nova12.conf <<'EOF'
+[Seat:*]
+autologin-user=nova
+autologin-user-timeout=0
+greeter-session=slick-greeter
+user-session=xfce
+EOF
+
+cat >/etc/lightdm/slick-greeter.conf.d/99-nova12.conf <<'EOF'
+[Greeter]
+background=/usr/share/backgrounds/nova12/wallpaper.svg
+draw-grid=false
+show-a11y=false
+show-keyboard=false
+show-power=true
+theme-name=Arc-Darker
+icon-theme-name=Papirus
+font-name=Noto Sans 11
+EOF
+
+install -d -m 0755 /etc/skel/Desktop
+install -d -m 0755 /usr/local/share/nova12
+chmod 0755 /usr/local/bin/nova12-firstboot
+if [ -f /etc/skel/Desktop/Install\ Nova12.desktop ]; then
+  chmod 0755 /etc/skel/Desktop/Install\ Nova12.desktop
+fi
+
+cat >/usr/local/share/nova12/README.txt <<'EOF'
+Welcome to Nova12.
+
+This is a starting point for a Windows-inspired desktop ISO.
+Customize branding, panel layout, icons, installer, and settings as needed.
+EOF
+
+chmod 0644 /usr/local/share/nova12/README.txt

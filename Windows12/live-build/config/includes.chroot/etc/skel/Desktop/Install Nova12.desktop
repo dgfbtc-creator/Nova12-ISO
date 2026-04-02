@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install Nova12
+Comment=Install Nova12 to your disk
+Exec=pkexec calamares
+Icon=drive-harddisk
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova12 Welcome</title>
+  <style>
+    :root {
+      --bg1: #081322;
+      --bg2: #0f2e55;
+      --bg3: #1291ff;
+      --glass: rgba(15, 23, 42, 0.68);
+      --line: rgba(255, 255, 255, 0.16);
+      --text: #eef6ff;
+      --muted: #bfd8f6;
+      --accent: #58b2ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", "Noto Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 80% 18%, rgba(115, 198, 255, 0.22), transparent 20%),
+        radial-gradient(circle at 16% 88%, rgba(255, 255, 255, 0.08), transparent 22%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+
+    .shell {
+      width: min(1120px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 56px 56px 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    .hero-card {
+      align-self: start;
+      padding: 22px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 180px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(88, 178, 255, 0.18);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      padding: 0 56px 56px;
+    }
+
+    .card {
+      padding: 22px;
+      min-height: 190px;
+      border-radius: 22px;
+      background: var(--glass);
+      border: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(88, 178, 255, 0.16);
+      color: #d9eeff;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .card p,
+    .card li {
+      font-size: 15px;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 56px 34px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 34px 24px 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        padding: 0 24px 24px;
+      }
+
+      .footer {
+        flex-direction: column;
+        padding: 0 24px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Welcome</span>
+        <h1>Nova12 boots into a modern desktop shell.</h1>
+        <p>
+          This live image is designed to feel like a polished Windows-style system:
+          bottom taskbar, start menu flow, modern wallpaper, and a clean first-run experience.
+        </p>
+        <div class="actions">
+          <a class="button" href="file:///home/nova/Desktop/Install%20Nova12.desktop">Install Nova12</a>
+          <a class="button secondary" href="file:///home/nova/Desktop/Nova12%20Read%20Me.txt">Open desktop notes</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>Quick start</h2>
+        <ul>
+          <li>Use the Start button on the bottom bar to launch apps</li>
+          <li>Double-click Install Nova12 on the desktop to start the installer</li>
+          <li>Open Firefox for web tasks</li>
+          <li>Use Settings, Appearance, and Panel tools to keep refining the shell</li>
+          <li>Rebuild the ISO after each repo change to test the next iteration</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="eyebrow">Shell</span>
+        <h3>Windows-like layout</h3>
+        <p>
+          The session boots into XFCE with a single bottom bar, a Start entry, app list,
+          tray area, clock, and power actions grouped to mimic a familiar desktop rhythm.
+        </p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Brand</span>
+        <h3>Replace the placeholders</h3>
+        <p>
+          Swap out the wallpaper, welcome page, product name, and app shortcuts to make the
+          ISO feel like your own system rather than a generic test build.
+        </p>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Next</span>
+        <h3>Turn it into a full distro</h3>
+        <ul>
+          <li>Calamares installer is included for local disk installation</li>
+          <li>Create a dedicated settings app</li>
+          <li>Ship custom icons, sounds, and lock screen graphics</li>
+          <li>Bundle extra apps and recovery tools</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="footer">
+      <span>Nova12 live image prototype</span>
+      <span>Built on Debian live-build</span>
+    </div>
+  </main>
+</body>
+</html>
